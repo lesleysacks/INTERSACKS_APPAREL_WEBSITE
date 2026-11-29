@@ -1,0 +1,577 @@
+/* Black Friday campaign page (black-friday.html). */
+.bf {
+  --bf-black: #0c0c0c;
+  --bf-text: #f4f1eb;
+  --bf-soft: #c9c4ba;
+  --bf-accent: #ffd23f;
+  --bf-accent-ink: #161513;
+}
+
+.announcement a {
+  color: inherit;
+  font-weight: 650;
+}
+
+.bf-hero,
+.bf-dark,
+.bf-closing {
+  background: var(--bf-black);
+  color: var(--bf-text);
+}
+
+.bf-dark .kicker,
+.bf-dark .section-head p {
+  color: var(--bf-soft);
+}
+
+.bf-hero {
+  padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem);
+}
+
+.bf-hero-grid {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: center;
+}
+
+@media (min-width: 56rem) {
+  .bf-hero-grid {
+    grid-template-columns: 1.05fr 1fr;
+  }
+}
+
+.bf-hero-copy {
+  display: grid;
+  gap: 1.1rem;
+  justify-items: start;
+}
+
+.bf-tag {
+  margin: 0;
+  padding: 0.3rem 0.7rem;
+  background: var(--bf-accent);
+  color: var(--bf-accent-ink);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.bf-hook {
+  margin: 0;
+  color: var(--bf-soft);
+  font-size: 1.05rem;
+}
+
+.bf h1,
+.bf-closing h2 {
+  display: grid;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(3.4rem, 2rem + 7vw, 7.5rem);
+  line-height: 0.9;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.bf h1 span + span,
+.bf-closing h2 span:last-child {
+  color: var(--bf-accent);
+}
+
+.bf-lede {
+  margin: 0;
+  max-inline-size: 34rem;
+  color: var(--bf-soft);
+  font-size: 1.05rem;
+}
+
+.bf-fine {
+  margin: 0;
+  color: var(--bf-soft);
+  font-size: 0.82rem;
+}
+
+.bf .bf-btn {
+  border-color: var(--bf-accent);
+  background: var(--bf-accent);
+  color: var(--bf-accent-ink);
+  font-weight: 650;
+}
+
+.bf-hero .btn-ghost,
+.bf-closing .btn-ghost {
+  color: var(--bf-text);
+}
+
+/* Countdown */
+.bf-countdown {
+  display: grid;
+  gap: 0.5rem;
+  margin-block-start: 0.6rem;
+}
+
+.bf-countdown-label {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bf-soft);
+}
+
+.bf-countdown-units {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bf-countdown-units li {
+  display: grid;
+  justify-items: center;
+  min-inline-size: 4.2rem;
+  padding: 0.5rem 0.4rem 0.4rem;
+  border: 1px solid #3a3833;
+  background: #161513;
+}
+
+.bf-countdown-units strong {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 2.4rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.bf-countdown-units span {
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bf-soft);
+}
+
+/* Browser-window frame around the hero tee */
+.bf-window {
+  margin: 0;
+  border: 1px solid #3a3833;
+  background: #e9e5dd;
+  color: #161513;
+  box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 0.45);
+}
+
+.bf-window-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 0.8rem;
+  background: #1c1b18;
+  color: var(--bf-soft);
+}
+
+.bf-window-bar span {
+  inline-size: 0.6rem;
+  block-size: 0.6rem;
+  border-radius: 50%;
+  background: #4a4741;
+}
+
+.bf-window-bar em {
+  margin-inline-start: 0.6rem;
+  font-size: 0.75rem;
+  font-style: normal;
+  letter-spacing: 0.04em;
+}
+
+.bf-window-body {
+  position: relative;
+}
+
+.bf-window-back {
+  position: absolute;
+  inset-block-end: 0.8rem;
+  inset-inline-end: 0.8rem;
+  inline-size: 34%;
+  border: 1px solid #c9c4ba;
+  background: #e9e5dd;
+}
+
+.bf-window figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0.9rem;
+  border-block-start: 1px solid #c9c4ba;
+  font-size: 0.85rem;
+}
+
+/* Numbered steps */
+.bf-steps {
+  display: grid;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: bf-step;
+}
+
+@media (min-width: 44rem) {
+  .bf-steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 64rem) {
+  .bf-steps {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.bf-steps li {
+  display: grid;
+  align-content: start;
+  gap: 0.4rem;
+  padding-block-start: 0.9rem;
+  border-block-start: 2px solid var(--ink);
+}
+
+.bf-steps li::before {
+  counter-increment: bf-step;
+  content: counter(bf-step, decimal-leading-zero);
+  font-family: var(--font-display);
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.bf-steps h3,
+.bf-steps p {
+  margin: 0;
+}
+
+/* Feature tiles */
+.bf-features {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 52rem) {
+  .bf-features {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .bf-feature-wide {
+    grid-column: 1 / -1;
+  }
+}
+
+.bf-feature {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  padding: 1.2rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.bf-feature h3,
+.bf-feature p {
+  margin: 0;
+}
+
+.bf-feature-wide {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 52rem) {
+  .bf-feature-wide {
+    grid-template-columns: 1.4fr 1fr;
+    grid-template-rows: auto auto 1fr;
+    align-items: start;
+    column-gap: 2rem;
+  }
+
+  .bf-feature-wide .bf-pair {
+    grid-row: 1 / -1;
+  }
+
+  .bf-feature-wide h3 {
+    align-self: end;
+    margin-block-start: 2rem;
+  }
+}
+
+.bf-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  background: var(--studio);
+}
+
+.bf-price-list,
+.bf-swatches,
+.bf-sizes,
+.bf-doc-lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bf-price-list li,
+.bf-doc-lines li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.45rem;
+  border-block-end: 1px solid var(--line);
+  font-size: 0.92rem;
+}
+
+.bf-swatches {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.4rem 0.8rem;
+  font-size: 0.88rem;
+}
+
+.bf-swatches li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.bf-swatches span {
+  inline-size: 1.1rem;
+  block-size: 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+
+.bf-sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.bf-sizes li {
+  padding: 0.25rem 0.55rem;
+  border: 1px solid var(--line);
+  font-size: 0.85rem;
+}
+
+.bf-sizes .is-kids {
+  border-style: dashed;
+}
+
+/* "Not just a picture" */
+.bf-docs {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 52rem) {
+  .bf-docs {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.bf-doc {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  padding: 1.2rem;
+  border: 1px solid var(--line);
+  background: var(--paper-2);
+}
+
+.bf-doc h3,
+.bf-doc p {
+  margin: 0;
+}
+
+.bf-doc-type {
+  justify-self: start;
+  padding: 0.2rem 0.55rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.bf-doc-lines {
+  margin-block-end: 0.4rem;
+}
+
+.bf-doc-lines em {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-style: normal;
+  font-size: 0.8rem;
+}
+
+/* Lookbook gallery */
+.bf-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bf-gallery a {
+  display: grid;
+  gap: 0.3rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.bf-gallery img {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  inline-size: 100%;
+}
+
+.bf-gallery span {
+  color: var(--bf-soft);
+  font-size: 0.88rem;
+}
+
+/* Pick your piece */
+.bf-plans {
+  display: grid;
+  gap: 1rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 44rem) {
+  .bf-plans {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 72rem) {
+  .bf-plans {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.bf-plan {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto auto 1fr auto;
+  gap: 0.5rem;
+  padding: 1.3rem;
+  border: 1px solid var(--line);
+}
+
+.bf-plan h3,
+.bf-plan p {
+  margin: 0;
+}
+
+.bf-plan > ul {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0.4rem 0 0.8rem;
+  padding-inline-start: 1.1rem;
+  font-size: 0.92rem;
+}
+
+.bf-plan.is-featured {
+  border: 2px solid var(--ink);
+  background: var(--paper-2);
+}
+
+.bf-plan-badge {
+  position: absolute;
+  inset-block-start: -0.8rem;
+  inset-inline-start: 1.3rem;
+  padding: 0.15rem 0.55rem;
+  background: var(--bf-accent);
+  color: var(--bf-accent-ink);
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.bf-plan-price {
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  line-height: 1;
+}
+
+.bf-plan-price span {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* FAQ */
+.bf-faq {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 52rem) {
+  .bf-faq {
+    grid-template-columns: 1fr 2fr;
+  }
+}
+
+.bf-faq h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 2rem + 3vw, 4rem);
+  line-height: 1;
+}
+
+.bf-faq details {
+  border-block-end: 1px solid var(--line);
+}
+
+.bf-faq summary {
+  padding-block: 1rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.bf-faq details p {
+  margin: 0 0 1rem;
+  max-inline-size: 40rem;
+}
+
+/* Closing call */
+.bf-closing {
+  padding-block: clamp(3.5rem, 2rem + 5vw, 7rem);
+  text-align: center;
+}
+
+.bf-closing .wrap {
+  display: grid;
+  justify-items: center;
+  gap: 1.8rem;
+}
+
+.bf-closing h2 {
+  font-size: clamp(2.8rem, 1.6rem + 6vw, 6rem);
+}
+
+.bf-closing .hero-actions {
+  justify-content: center;
+}
+
+@media (forced-colors: active) {
+  .bf-tag,
+  .bf-plan-badge,
+  .bf .bf-btn {
+    border: 1px solid CanvasText;
+  }
+}
