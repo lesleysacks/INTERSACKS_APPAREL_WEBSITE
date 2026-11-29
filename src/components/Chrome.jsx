@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { useCart } from '../context/CartContext.jsx'
 import { STORE_CONFIG } from '../data/catalogue.js'
+import { CAMPAIGN } from '../data/campaign.js'
 import { Photo } from './Photo.jsx'
 import { PullToRefresh } from './Motion.jsx'
 
@@ -168,7 +169,9 @@ export function Layout({ current, children }) {
   return (
     <div className="page">
       <a className="skip-link visually-hidden" href="#content">Skip to content</a>
-      <p className="announcement">Made to order in South Africa · Order in minutes on WhatsApp</p>
+      <p className="announcement">
+        {current === 'black-friday' ? CAMPAIGN.bar : <>Made to order in South Africa · <a href="black-friday.html">{CAMPAIGN.name} at InterSacks →</a></>}
+      </p>
       <SiteHeader current={current} />
       <main id="content"><PullToRefresh>{children}</PullToRefresh></main>
       <SiteFooter />

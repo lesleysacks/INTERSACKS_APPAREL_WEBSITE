@@ -678,3 +678,17 @@ test('Downloaded artwork is never for sale: no Pinterest-style files, held piece
   cart.prune(stillOrderable)
   assert.deepEqual(cart.items.map((item) => item.designName), ['Panther Claw'])
 })
+
+test('Black Friday page: only artwork that is for sale, no offers, countdown to the drop', async () => {
+  const { CAMPAIGN, timeLeft } = await import('../src/data/campaign.js')
+  const { lookbook } = await import('../src/data/lookbook.js')
+  for (const id of Object.values(CAMPAIGN.hero).filter((value) => value.startsWith('design-'))) {
+    assert.ok(getDesigns().some((design) => design.id === id), id)
+    assert.ok(!RIGHTS_HOLD[id], id)
+  }
+  for (const id of CAMPAIGN.gallery) assert.ok(lookbook.some((entry) => entry.id === id), id)
+  assert.equal(CAMPAIGN.offers, undefined)
+  assert.deepEqual(timeLeft(new Date('2026-11-29T22:00:00Z'), '2026-12-01'), { days: 1, hours: 0, minutes: 0, seconds: 0 })
+  assert.equal(timeLeft(new Date('2026-11-30T22:00:00Z'), '2026-12-01'), null)
+  assert.equal(timeLeft(new Date(), null), null)
+})

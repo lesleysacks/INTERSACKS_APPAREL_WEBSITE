@@ -83,7 +83,8 @@ export default defineConfig({
         main: path.resolve('index.html'),
         product: path.resolve('product.html'),
         cart: path.resolve('cart.html'),
-        custom: path.resolve('custom.html')
+        custom: path.resolve('custom.html'),
+        blackFriday: path.resolve('black-friday.html')
       }
     }
   }
